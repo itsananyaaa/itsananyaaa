@@ -10,7 +10,7 @@
   <img src="assets/hero/hero_banner.svg" width="100%" alt="Ananya Biju // AI/ML & Systems Engineering // Portfolio Profile">
 </picture>
 
-<img src="assets/hero/marquee_strip.svg" width="100%" alt="Skills and Domains Sliding Ticker">
+<img src="assets/hero/marquee_strip.svg" width="100%" alt="Skills & Domains Sliding Ticker">
 
 <br/>
 
