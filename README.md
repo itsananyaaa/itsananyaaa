@@ -32,7 +32,7 @@
 <!-- 02 // NUMBERS (VERIFIED METRICS)                                  -->
 <!-- ================================================================= -->
 
-<img src="assets/stats/numbers_row.svg" width="100%" alt="02 // Verified Impact Numbers: 10.0 CGPA, 1 Patent Filed, 5K+ LinkedIn Network, 7 Internship Programs">
+<img src="assets/stats/numbers_row.svg" width="100%" alt="02 //Verified Impact Numbers: 10.0 CGPA, 1 Patent Filed, 5K+ LinkedIn Network, 7 Internship Programs">
 
 <br/>
 
