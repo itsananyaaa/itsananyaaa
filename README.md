@@ -5,8 +5,8 @@
 <!-- ================================================================= -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero/hero_banner.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero/hero_banner.svg">
+  <source media="(prefers-color-scheme:dark)" srcset="assets/hero/hero_banner.svg">
+  <source media="(prefers-color-scheme:light)" srcset="assets/hero/hero_banner.svg">
   <img src="assets/hero/hero_banner.svg" width="100%" alt="Ananya Biju // AI/ML & Systems Engineering // Portfolio Profile">
 </picture>
 
