@@ -1,7 +1,7 @@
 <div align="center">
 
 <!-- ================================================================= -->
-<!-- 00 // HERO BANNER HERE ONLY FOR CENTRICITY AND UNDERSTANDING.                                           -->
+<!-- 00 // HERO BANNER HERE ONLY FOR CENTRICITY AND UNDERSTANDING                                          -->
 <!-- ================================================================= -->
 
 <picture>
