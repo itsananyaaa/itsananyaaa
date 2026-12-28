@@ -267,7 +267,7 @@
 <!-- 07 // ACTIVITY SKYLINE (3D ISOMETRIC SNAPSHOT)                    -->
 <!-- ================================================================= -->
 
-<img src="assets/activity/skyline_3d.svg" width="100%" alt="07 // 3D Isometric GitHub Contribution Skyline Snapshot (121 contributions, Nov 2025 – Nov 2026)">
+<img src="assets/activity/skyline_3d.svg" width="100%" alt="07 // 3D Isometric GitHub Contribution Skyline (auto-updated via GitHub Actions)">
 
 <!-- ================================================================= -->
 <!-- 08 // ACHIEVEMENTS & ACADEMIC EXCELLENCE                          -->
