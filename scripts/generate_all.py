@@ -658,22 +658,49 @@ def generate_all_project_cards():
 # 6. ENRICHED TECH STACK (6 PRIORITIZED PANELS)
 # ==========================================
 def generate_stack():
-    w, h = 1000, 456
-    # Exact 9 verified categories in a clean 3x3 grid
+    w, h = 1000, 504
+    # Exact 9 verified categories grounded in actual repository manifests & internships
     panels = [
-        ("01 // PROGRAMMING LANGUAGES", ["PYTHON", "JAVA", "C", "TYPESCRIPT", "JAVASCRIPT", "SQL", "SHELL", "HTML5", "CSS3"]),
-        ("02 // AI / MACHINE LEARNING", ["PYTORCH", "TENSORFLOW", "SCIKIT-LEARN", "YOLO", "OPENCV", "CNNS", "NLP"]),
-        ("03 // GENAI & RETRIEVAL", ["RAG", "FAISS", "GEMINI API", "PROMPT ENG.", "AGENTIC WORKFLOWS"]),
-        ("04 // BACKEND & APIS", ["FASTAPI", "SPRING BOOT", "SQLALCHEMY", "REST APIS", "ALEMBIC", "PYTEST"]),
-        ("05 // FRONTEND DEV", ["NEXT.JS", "REACT.JS", "TAILWIND CSS", "BOOTSTRAP", "MAPLIBRE GL", "MOTION"]),
-        ("06 // DATABASES", ["POSTGRESQL", "SQLITE", "SUPABASE", "MYSQL", "SCHEMA DESIGN"]),
-        ("07 // DATA & VISUALISATION", ["PANDAS", "NUMPY", "MATPLOTLIB", "TABLEAU", "HYPER API", "ECHARTS GL", "STREAMLIT"]),
-        ("08 // TOOLS & PLATFORMS", ["GIT & GITHUB", "LINUX / KALI", "VS CODE", "VIRTUALBOX", "VERCEL", "OVERLEAF"]),
-        ("09 // CORE COMPUTER SCIENCE", ["DSA", "OOP", "OPERATING SYSTEMS", "DBMS", "NETWORKS", "CACHE / RIPES"]),
+        ("01 // PROGRAMMING LANGUAGES", [
+            "PYTHON", "JAVA", "C", "TYPESCRIPT", "JAVASCRIPT",
+            "SQL", "BASH / SHELL", "HTML5", "CSS3",
+        ]),
+        ("02 // AI / MACHINE LEARNING", [
+            "PYTORCH", "SCIKIT-LEARN", "YOLO", "OPENCV",
+            "RANDOM FOREST", "LINEAR REG.", "KNN", "DECISION TREES", "MODEL EVAL.",
+        ]),
+        ("03 // GENAI & RETRIEVAL", [
+            "RAG", "FAISS", "EMBEDDINGS", "LANGCHAIN", "LANGGRAPH",
+            "GEMINI API", "GROQ API", "AGENTIC FLOWS", "HUMAN-IN-LOOP",
+        ]),
+        ("04 // BACKEND & APIS", [
+            "FASTAPI", "SPRING BOOT", "REST APIS", "SQLALCHEMY",
+            "ALEMBIC", "PYDANTIC", "PYTEST", "API INTEGRATION", "VALIDATION",
+        ]),
+        ("05 // FRONTEND DEVELOPMENT", [
+            "NEXT.JS", "REACT.JS", "TAILWIND CSS", "THREE.JS / R3F",
+            "GSAP", "MOTION", "MAPLIBRE GL", "LEAFLET", "RESPONSIVE UI",
+        ]),
+        ("06 // DATABASES & ORMS", [
+            "POSTGRESQL", "SQLITE", "SUPABASE", "MYSQL",
+            "SQLALCHEMY ORM", "SCHEMA DESIGN", "MIGRATIONS", "DATA MODELLING",
+        ]),
+        ("07 // DATA & VISUALISATION", [
+            "PANDAS", "NUMPY", "MATPLOTLIB", "TABLEAU",
+            "HYPER API", "ECHARTS GL", "PLOTLY", "STREAMLIT", "DATA CLEANING",
+        ]),
+        ("08 // TOOLS & PLATFORMS", [
+            "GIT & GITHUB", "DOCKER COMPOSE", "LINUX / KALI", "VS CODE",
+            "JUPYTER", "VERCEL", "RENDER", "PLAYWRIGHT", "OVERLEAF",
+        ]),
+        ("09 // CORE COMPUTER SCIENCE", [
+            "DSA", "OOP", "OS", "DBMS", "NETWORKS",
+            "AUTOMATED TESTS", "NET. SECURITY", "CACHE / RIPES", "PROVENANCE",
+        ]),
     ]
 
     col_w = 300
-    row_h = 132
+    row_h = 148
     x_gap = 20
     y_gap = 16
     start_x = 30
@@ -690,15 +717,15 @@ def generate_stack():
         x = px + 14
         y = py + 44
         for it in items:
-            tw = measure_text(FONT_INTER, it, 8, tracking=0.07) + 14
+            tw = measure_text(FONT_INTER, it, 8, tracking=0.065) + 14
             if x + tw > px + col_w - 14:
                 x = px + 14
-                y += 26
+                y += 27
             chip_xml += f"""
-            <rect x="{x}" y="{y}" width="{tw:.1f}" height="20" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
-            {text_path(FONT_INTER, it, x + tw/2, y + 13.5, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.07)}
+            <rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="21" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+            {text_path(FONT_INTER, it, x + tw/2, y + 14, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.065)}
             """
-            x += tw + 5
+            x += tw + 5.5
 
         panel_xml += f"""
         <rect class="card-hover" x="{px}" y="{py}" width="{col_w}" height="{row_h}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
@@ -709,7 +736,7 @@ def generate_stack():
 
     svg = svg_wrapper(w, h, panel_xml)
     (ASSETS_DIR / "stack" / "stack_grid.svg").write_text(svg)
-    print("Generated stack_grid.svg with 9 verified categories")
+    print("Generated stack_grid.svg with 9 evidence-verified categories")
 
 
 # ==========================================
