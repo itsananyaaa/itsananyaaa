@@ -97,5 +97,12 @@ orphans = sorted(work_svgs - referenced_work)
 print(f"Orphan work SVGs: {orphans}")
 assert len(orphans) == 0, f"Found unreferenced work SVGs: {orphans}"
 
+print("\n--- 7. VERIFYING SVG VIEWBOX & LIGHT-MODE DARK BACKING ---")
+for svg_file in svg_files:
+    content = svg_file.read_text(encoding="utf-8")
+    assert 'viewBox="' in content, f"Missing viewBox in {svg_file}"
+    assert ("#0B0B0B" in content or "#141414" in content), f"Missing dark backing in {svg_file}"
+print(f"[PASS] All {len(svg_files)} SVGs include viewBox and opaque dark backing.")
+
 print("\nAll automated verification checks PASSED successfully.")
 
