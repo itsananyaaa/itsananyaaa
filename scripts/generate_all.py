@@ -29,6 +29,43 @@ for folder in ["hero", "about", "stats", "work", "stack", "activity", "wins", "t
     (ASSETS_DIR / folder).mkdir(parents=True, exist_ok=True)
 
 
+def wrap_text_lines(font_path: str, text: str, size: float, max_width: float, tracking: float = 0.0, max_lines: int = 3) -> list[str]:
+    """Word-wrap text using actual font metrics so text never overflows card borders."""
+    words = text.split()
+    if not words:
+        return []
+    lines: list[str] = []
+    cur = words[0]
+    for w in words[1:]:
+        candidate = f"{cur} {w}"
+        if measure_text(font_path, candidate, size, tracking=tracking) <= max_width:
+            cur = candidate
+        else:
+            lines.append(cur)
+            cur = w
+            if len(lines) == max_lines - 1:
+                break
+    remaining_idx = sum(len(l.split()) for l in lines)
+    tail = " ".join(words[remaining_idx:])
+    if tail:
+        if len(lines) == max_lines - 1 and measure_text(font_path, tail, size, tracking=tracking) > max_width:
+            while tail and measure_text(font_path, tail + "...", size, tracking=tracking) > max_width:
+                tail = tail[:-1].rstrip()
+            tail = tail + "..."
+        lines.append(tail)
+    return lines
+
+
+def render_wrapped_text(font_path: str, text: str, x: float, y: float, size: float, max_width: float,
+                        line_height: float = 13.0, fill: str = COLOR_GREY_MUTED, tracking: float = 0.03,
+                        max_lines: int = 2) -> str:
+    lines = wrap_text_lines(font_path, text, size, max_width, tracking=tracking, max_lines=max_lines)
+    return "\n".join(
+        text_path(font_path, line, x, y + i * line_height, size, fill=fill, tracking=tracking)
+        for i, line in enumerate(lines)
+    )
+
+
 def svg_wrapper(w: int, h: int, inner_xml: str, extra_defs: str = "") -> str:
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="100%" height="100%">
   <defs>
@@ -118,12 +155,12 @@ def generate_hero():
     title_ananya = text_path(FONT_ANTON, "ANANYA", 50, 220, 130, fill="none", stroke=COLOR_WHITE, stroke_width=2.5, tracking=0.04)
     title_biju = text_path(FONT_ANTON, "BIJU", 50, 345, 130, fill=COLOR_RED_HOT, tracking=0.04)
 
-    role_bg = f'<rect class="card-hover" x="50" y="375" width="280" height="34" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>'
-    role_live_dot = f'<circle cx="68" cy="392" r="4.5" fill="{COLOR_RED_HOT}" class="animated" style="animation: pulse 2s ease-in-out infinite;"/>'
-    role_txt = text_path(FONT_INTER, "AI/ML BUILDER // SYSTEMS // VISION", 82, 396, 11, fill=COLOR_WHITE, tracking=0.1)
+    role_bg = f'<rect class="card-hover" x="50" y="375" width="388" height="34" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>'
+    role_live_dot = f'<circle cx="66" cy="392" r="4" fill="{COLOR_RED_HOT}" class="animated" style="animation: pulse 2s ease-in-out infinite;"/>'
+    role_txt = text_path(FONT_INTER, "AI/ML // GENAI // BACKEND // DATA SYSTEMS", 78, 396, 10, fill=COLOR_WHITE, tracking=0.09)
 
-    cgpa_pill = f'<rect class="card-hover" x="345" y="375" width="130" height="34" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>'
-    cgpa_txt = text_path(FONT_INTER, "CGPA 10.0 / 10", 360, 396, 11, fill=COLOR_WHITE, tracking=0.1)
+    cgpa_pill = f'<rect class="card-hover" x="448" y="375" width="84" height="34" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>'
+    cgpa_txt = text_path(FONT_INTER, "10.00 GPA", 490, 396, 10, fill=COLOR_WHITE, anchor="middle", tracking=0.08)
 
     portrait_element = ""
     if portrait_b64:
@@ -136,12 +173,12 @@ def generate_hero():
           </clipPath>
           <image href="data:image/png;base64,{portrait_b64}" x="5" y="5" width="380" height="325" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-clip)"/>
           <line x1="0" y1="334" x2="390" y2="334" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, "ANANYA BIJU // PORTRAIT FILE", 15, 358, 10, fill=COLOR_WHITE, tracking=0.12)}
-          {text_path(FONT_INTER, "ORIGINAL TONES", 285, 358, 10, fill=COLOR_RED_HOT, tracking=0.12)}
+          {text_path(FONT_INTER, "ANANYA BIJU // B.TECH CSE", 15, 358, 10, fill=COLOR_WHITE, tracking=0.12)}
+          {text_path(FONT_INTER, "CSE '28 // KERALA", 268, 358, 10, fill=COLOR_RED_HOT, tracking=0.1)}
         </g>
         """
 
-    headline_backing = f'<rect x="42" y="25" width="485" height="390" rx="8" fill="{COLOR_BG}" opacity="0.55"/>'
+    headline_backing = f'<rect x="42" y="25" width="498" height="390" rx="8" fill="{COLOR_BG}" opacity="0.62"/>'
 
     inner = f"""
     <!-- Living Animated Pixel Spotlight Background Grid -->
@@ -173,7 +210,7 @@ def generate_hero():
 # ==========================================
 def generate_marquee():
     w, h = 1000, 48
-    items = "  *  1ST PRIZE DESIGN FOR HER IDEATHON  *  FIRST RUNNER-UP PFRDA x IIT KANPUR  *  GUARDIAN WING PATENT FILED  *  10.0 / 10 CGPA  *  BEST PERFORMER GEC THRISSUR  *  SHE BUILDS TECH 3.0 PRE-INCUBATION  *  WINNER SYNAPSE DEBATE  *  7 TECHNICAL INTERNSHIPS COMPLETED  *  AI/ML & COMPUTER VISION  *  "
+    items = "  *  1ST RUNNER-UP PFRDA x IIT KANPUR  *  1ST PRIZE DESIGN FOR HER  *  1ST PRIZE SEM 5 PROJECT EXPO  *  3RD PRIZE ART//CODE 2026  *  GUARDIAN WING PATENT FILED  *  10.00 / 10.00 CGPA  *  4X 10.00 SGPA  *  BEST PERFORMER GEC THRISSUR  *  AI/ML & BACKEND SYSTEMS  *  "
     w_text = measure_text(FONT_INTER, items, 13, tracking=0.18)
     t1 = text_path(FONT_INTER, items, 0, 30, 13, fill=COLOR_WHITE, tracking=0.18)
     t2 = text_path(FONT_INTER, items, w_text, 30, 13, fill=COLOR_WHITE, tracking=0.18)
@@ -205,49 +242,51 @@ def generate_marquee():
 def generate_about():
     w, h = 1000, 320
     col1 = f"""
-    <rect class="card-hover" x="30" y="30" width="300" height="260" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "01 // ROLE & IDENTITY", 50, 60, 11, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "BUILDER.", 50, 105, 38, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_ANTON, "ENGINEER.", 50, 145, 38, fill=COLOR_RED_HOT, tracking=0.03)}
-    <line x1="50" y1="170" x2="310" y2="170" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "B.TECH COMPUTER SCIENCE", 50, 200, 12, fill=COLOR_WHITE, tracking=0.08)}
-    {text_path(FONT_INTER, "Christ College of Engineering", 50, 222, 11.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
-    {text_path(FONT_INTER, "High-impact intelligent systems.", 50, 252, 11, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="30" y="20" width="300" height="270" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "01 // ROLE & IDENTITY", 50, 50, 10.5, fill=COLOR_RED_HOT, tracking=0.15)}
+    {text_path(FONT_ANTON, "BUILDER.", 50, 96, 38, fill=COLOR_WHITE, tracking=0.03)}
+    {text_path(FONT_ANTON, "ENGINEER.", 50, 136, 38, fill=COLOR_RED_HOT, tracking=0.03)}
+    <line x1="50" y1="158" x2="310" y2="158" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "B.TECH COMPUTER SCIENCE (2024-28)", 50, 184, 10.5, fill=COLOR_WHITE, tracking=0.07)}
+    {text_path(FONT_INTER, "Christ College of Engineering, Kerala", 50, 206, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    {text_path(FONT_INTER, "AI/ML, GenAI, Backend & Data Systems.", 50, 234, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    {text_path(FONT_INTER, "Research-oriented problem solver.", 50, 256, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
     """
 
     col2 = f"""
-    <rect class="card-hover" x="350" y="30" width="300" height="260" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "02 // ACADEMIC STANDING", 370, 60, 11, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "10.0", 370, 135, 78, fill=COLOR_WHITE, tracking=0.02)}
-    {text_path(FONT_INTER, "/ 10 CGPA", 535, 120, 18, fill=COLOR_RED_HOT, tracking=0.08)}
-    <line x1="370" y1="170" x2="630" y2="170" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "PERFECT UNIVERSITY STANDING", 370, 198, 10.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
-    {text_path(FONT_INTER, "Top academic performance across CSE.", 370, 224, 10.5, fill=COLOR_WHITE, tracking=0.04)}
-    {text_path(FONT_INTER, "Technical Lead @ CODe Association.", 370, 250, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="350" y="20" width="300" height="270" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "02 // ACADEMIC STANDING", 370, 50, 10.5, fill=COLOR_RED_HOT, tracking=0.15)}
+    {text_path(FONT_ANTON, "10.00", 370, 126, 68, fill=COLOR_WHITE, tracking=0.02)}
+    {text_path(FONT_INTER, "/ 10.00 CGPA", 522, 120, 14, fill=COLOR_RED_HOT, tracking=0.06)}
+    <line x1="370" y1="158" x2="630" y2="158" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "4 CONSECUTIVE 10.00 SGPA SEMESTERS", 370, 184, 10, fill=COLOR_WHITE, tracking=0.06)}
+    {text_path(FONT_INTER, "Class XII: 96.8%  //  Class X: 96.6%", 370, 208, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    {text_path(FONT_INTER, "Technical Lead @ CODe (~1 Year)", 370, 234, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    {text_path(FONT_INTER, "Core Volunteer @ TinkerHub CCE", 370, 256, 10.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
     """
 
     chips = [
-        ("AI / ML", 670, 150),
-        ("COMPUTER VISION", 750, 150),
-        ("SYSTEMS", 670, 190),
-        ("CYBERSECURITY", 760, 190),
-        ("CLOUD", 670, 230),
-        ("DEBATE", 745, 230),
+        ("AI / ML", 690, 148),
+        ("GENAI & RAG", 772, 148),
+        ("BACKEND", 690, 186),
+        ("DATA SYSTEMS", 784, 186),
+        ("VISION", 690, 224),
+        ("DEBATE", 770, 224),
     ]
     chip_xml = ""
     for label, cx, cy in chips:
-        tw = measure_text(FONT_INTER, label, 10, tracking=0.1)
+        tw = measure_text(FONT_INTER, label, 9.5, tracking=0.09)
         chip_xml += f"""
         <rect x="{cx}" y="{cy}" width="{tw+20}" height="28" rx="14" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-        {text_path(FONT_INTER, label, cx+10, cy+18, 10, fill=COLOR_WHITE, tracking=0.1)}
+        {text_path(FONT_INTER, label, cx+10, cy+18, 9.5, fill=COLOR_WHITE, tracking=0.09)}
         """
 
     col3 = f"""
-    <rect class="card-hover" x="670" y="30" width="300" height="260" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "03 // FOCUS & ROOTS", 690, 60, 11, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_INTER, "LANGUAGES: EN / HI / ML / ES", 690, 90, 11, fill=COLOR_WHITE, tracking=0.08)}
-    {text_path(FONT_INTER, "BASE: KERALA, INDIA", 690, 112, 11, fill=COLOR_GREY_MUTED, tracking=0.08)}
-    <line x1="690" y1="130" x2="950" y2="130" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    <rect class="card-hover" x="670" y="20" width="300" height="270" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "03 // FOCUS & ROOTS", 690, 50, 10.5, fill=COLOR_RED_HOT, tracking=0.15)}
+    {text_path(FONT_INTER, "LANGUAGES: EN / HI / ML / ES", 690, 82, 10.5, fill=COLOR_WHITE, tracking=0.07)}
+    {text_path(FONT_INTER, "BASE: IRINJALAKUDA, KERALA", 690, 106, 10.5, fill=COLOR_GREY_MUTED, tracking=0.07)}
+    <line x1="690" y1="128" x2="950" y2="128" stroke="{COLOR_BORDER}" stroke-width="1"/>
     {chip_xml}
     """
 
@@ -261,12 +300,12 @@ def generate_about():
 # 2. NUMBERS STATS (INCLUDES 5K+ LINKEDIN)
 # ==========================================
 def generate_numbers():
-    w, h = 1000, 160
+    w, h = 1000, 156
     stats = [
-        ("10.0", "CGPA", "PERFECT ACADEMIC STANDING", 30),
-        ("1", "PATENT", "APPLICATION FILED", 270),
-        ("5K+", "LINKEDIN", "10K+ CONTENT IMPRESSIONS", 510),
-        ("7", "INTERNSHIPS", "TECHNICAL PROGRAMS", 750),
+        ("10.00", "CGPA", "4X 10.00 SGPA SEMESTERS", 30),
+        ("1", "PATENT FILED", "APPLICATION NO. 202641048328", 270),
+        ("5K+", "LINKEDIN", "NETWORK // 10K+ IMPRESSIONS", 510),
+        ("7", "PROGRAMMES", "INTERNSHIP & TRAINING", 750),
     ]
 
     tiles = ""
