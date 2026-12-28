@@ -305,7 +305,7 @@
 <!-- 08 // ACHIEVEMENTS & ACADEMIC EXCELLENCE                          -->
 <!-- ================================================================= -->
 
-<img src="assets/wins/wins_wall.svg" width="100%" alt="08 // Achievements & Academic Excellence: 10.00/10.00 CGPA, 4x 10.00 SGPA, XII 96.8%, X 96.6%, PFRDA 1st Runner-Up, Design For Her 1st Prize (SahAI), Sem 5 Project Expo 1st Prize (RoadSense AI), ART//CODE 3rd Prize (The Silence Index), Guardian Wing Patent Application Filed, GEC Thrissur Best Performer, KSUM She Builds, YIP 2026, SIH 2025 Internal Round">
+<img src="assets/wins/wins_wall.svg" width="100%" alt="08 // Achievements & Academic Excellence: 10.00/10.00 CGPA, 4x 10.00 SGPA, XII 96.8%, X 96.6%, PFRDA 1st Runner-Up, Design For Her 1st Prize (SahAI), Sem 5 Project Expo 1st Prize (RoadSense AI), ART//CODE 3rd Prize (The Silence Index), Guardian Wing Patent Application Filed, GEC Thrissur Best Performer, KSUM She Builds, YIP 2026, SIH 2025 & 2026 Internal Round">
 
 <!-- ================================================================= -->
 <!-- 09 // EVENTS COORDINATED                                          -->

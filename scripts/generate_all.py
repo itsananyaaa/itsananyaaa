@@ -857,7 +857,7 @@ def generate_wins():
         ("PATENT APPLICATION FILED", "INDIAN PATENT // APP NO. 202641048328", "APR 2026", "Guardian Wing fleet intelligence (application filed, not granted).", COLOR_WHITE),
         ("BEST PERFORMER AWARD", "GEC THRISSUR AI & ML INTERNSHIP", "JUN 2026", "Recognized for applied AI & ML summer internship performance.", COLOR_WHITE),
         ("SELECTED // PRE-INCUBATION", "KSUM SHE BUILDS & SBT 3.0", "2026", "Selected for KSUM She Builds Hackathon & She Builds Tech 3.0.", COLOR_WHITE),
-        ("SHORTLISTED // YIP & SIH", "K-DISC YIP 2026 // SIH 2025", "2025-26", "YIP 2026 shortlist & SIH 2025 internal-round shortlist.", COLOR_WHITE),
+        ("SHORTLISTED // YIP & SIH", "K-DISC YIP 2026 // SIH 2025 & 2026", "2025-26", "YIP 2026 shortlist; SIH internal round selected (2025 & 2026).", COLOR_WHITE),
     ]
 
     tiles = ""
