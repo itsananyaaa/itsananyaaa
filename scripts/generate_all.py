@@ -451,90 +451,140 @@ def generate_clubs():
 # 5. WORK / ALL PROJECTS AS CARDS
 # ==========================================
 def generate_all_project_cards():
-    gw_w, gw_h = 1000, 240
+    gw_w, gw_h = 1000, 218
     gw_inner = f"""
-    <rect class="card-hover" x="30" y="20" width="940" height="200" rx="8" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    <rect x="50" y="40" width="260" height="26" rx="4" fill="{COLOR_RED_MUTED}" stroke="{COLOR_RED_HOT}" stroke-width="1"/>
-    {text_path(FONT_INTER, "PATENT APPLICATION FILED // APR 2026", 60, 57, 10, fill=COLOR_WHITE, tracking=0.12)}
-    
-    {text_path(FONT_ANTON, "GUARDIAN WING", 50, 115, 48, fill=COLOR_WHITE, tracking=0.04)}
-    {text_path(FONT_INTER, "COLLABORATIVE FLEET INTELLIGENCE SYSTEM // APP NO. 202641048328", 50, 142, 12, fill=COLOR_RED_HOT, tracking=0.1)}
-    {text_path(FONT_INTER, "Autonomous distributed vehicle coordination, low-latency telemetry and edge safety intelligence.", 50, 172, 12, fill=COLOR_GREY_MUTED, tracking=0.04)}
-    
-    <rect x="50" y="185" width="85" height="24" rx="12" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "EDGE AI", 65, 201, 10, fill=COLOR_WHITE, tracking=0.1)}
-    
-    <rect x="145" y="185" width="115" height="24" rx="12" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "TELEMETRY", 160, 201, 10, fill=COLOR_WHITE, tracking=0.1)}
+    <rect class="card-hover" x="30" y="14" width="940" height="190" rx="8" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    <rect x="50" y="34" width="290" height="26" rx="4" fill="{COLOR_RED_MUTED}" stroke="{COLOR_RED_HOT}" stroke-width="1"/>
+    {text_path(FONT_INTER, "PATENT APPLICATION FILED // APR 2026", 62, 51, 9.5, fill=COLOR_WHITE, tracking=0.11)}
 
-    <rect x="270" y="185" width="150" height="24" rx="12" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "DISTRIBUTED FLEET", 285, 201, 10, fill=COLOR_WHITE, tracking=0.1)}
+    {text_path(FONT_ANTON, "GUARDIAN WING", 50, 108, 46, fill=COLOR_WHITE, tracking=0.04)}
+    {text_path(FONT_INTER, "COLLABORATIVE FLEET INTELLIGENCE SYSTEM  //  INDIAN PATENT APP. NO. 202641048328", 50, 134, 10.5, fill=COLOR_RED_HOT, tracking=0.09)}
+    {text_path(FONT_INTER, "Application filed (not granted). Distributed vehicle coordination, low-latency telemetry, and edge safety intelligence.", 50, 158, 10.5, fill=COLOR_GREY_MUTED, tracking=0.03)}
 
-    <g transform="translate(850, 110)">
-      <circle cx="0" cy="0" r="45" fill="none" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    <rect x="50" y="170" width="84" height="22" rx="11" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.9"/>
+    {text_path(FONT_INTER, "EDGE AI", 92, 184, 8.5, fill=COLOR_WHITE, anchor="middle", tracking=0.1)}
+
+    <rect x="142" y="170" width="100" height="22" rx="11" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.9"/>
+    {text_path(FONT_INTER, "TELEMETRY", 192, 184, 8.5, fill=COLOR_WHITE, anchor="middle", tracking=0.1)}
+
+    <rect x="250" y="170" width="142" height="22" rx="11" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.9"/>
+    {text_path(FONT_INTER, "DISTRIBUTED FLEET", 321, 184, 8.5, fill=COLOR_WHITE, anchor="middle", tracking=0.1)}
+
+    <g transform="translate(860, 109)">
+      <circle cx="0" cy="0" r="46" fill="none" stroke="{COLOR_BORDER}" stroke-width="1"/>
       <circle cx="0" cy="0" r="30" fill="none" stroke="{COLOR_RED_HOT}" stroke-width="1.5" stroke-dasharray="4, 4"/>
       <circle cx="0" cy="0" r="6" fill="{COLOR_RED_HOT}"/>
     </g>
     """
     (ASSETS_DIR / "work" / "card_guardian_wing.svg").write_text(svg_wrapper(gw_w, gw_h, gw_inner))
 
+    # 18 public-repo projects = 6 perfectly balanced rows of 3 cards
+    # Ordered by technical depth, impact, and flagship priority
     projects = [
-        ("card_lucralens.svg", "02", "LUCRALENS AI", "AI & ML", "Streamlit app predicting corporate revenue using Random Forest.", ["PYTHON", "SCIKIT", "STREAMLIT"]),
-        ("card_roadsense.svg", "03", "ROADSENSE AI", "COMPUTER VISION", "AI road-damage detection & inspection priority.", ["YOLO26N", "RDD2022", "PYTORCH"]),
-        ("card_pocketplans.svg", "04", "POCKET PLANS", "APIS & ROUTING", "AI travel itinerary planner with live weather routing.", ["FASTAPI", "GEOAPIFY", "WEATHER"]),
-        ("card_nids.svg", "05", "NETWORK INTRUSION AI", "SECURITY & ML", "ML attack classifier with AI plain explanations.", ["SCIKIT", "RANDOM FOREST", "HF"]),
-        ("card_modis.svg", "06", "DEFORESTATION ML", "REMOTE SENSING", "Satellite telemetry detecting forest cover change.", ["MODIS", "PANDAS", "GEOSPATIAL"]),
-        ("card_noteverse.svg", "07", "NOTEVERSE", "UI & STATE", "Drag-and-drop notes organizer with persistent state.", ["JAVASCRIPT", "DOM", "STORAGE"]),
-        ("card_foodsync.svg", "08", "FOODSYNC / FOODHUB", "SPRING BOOT", "Smart restaurant ordering & billing workflows.", ["JAVA", "SPRING BOOT", "REST"]),
-        ("card_cloak.svg", "09", "INVISIBILITY CLOAK", "COMPUTER VISION", "Real-time color masking & background replacement.", ["PYTHON", "OPENCV", "NUMPY"]),
-        ("card_salary.svg", "10", "SALARY PREDICTOR", "HR ANALYTICS", "Compensation regression engine for empirical roles.", ["STREAMLIT", "PANDAS", "SCIKIT"]),
-        ("card_fitplan.svg", "11", "FITPLAN.AI", "HEALTH ML", "Personalized fitness analytics & health dashboard.", ["JUPYTER", "SCIKIT", "AGILE"]),
-        ("card_keylogger.svg", "12", "KEYLOGGER APP", "SECURITY LAB", "Keystroke telemetry tool capturing events for audit.", ["PYTHON", "PYNPUT", "KALI"]),
-        ("card_nps.svg", "13", "NPS SAATHI", "FINTECH ML", "National Pension Scheme engine for IIT Kanpur.", ["TYPESCRIPT", "PENSION", "FINTECH"]),
-        ("card_drugrecall.svg", "14", "DRUG RECALL MONITOR", "TELEMETRY", "Pharmaceutical recall notification & safety monitor.", ["PYTHON", "REST API", "PHARMA"]),
-        ("card_diabetes.svg", "15", "DIABETES PREDICTOR", "CLINICAL ML", "Diagnostic risk assessment using medical vectors.", ["PYTHON", "SCIKIT", "HEALTH"]),
-        ("card_quiz.svg", "16", "ELOQUENT QUIZ APP", "FRONTEND DEV", "Interactive web quiz applying responsive clean UI.", ["HTML5", "CSS3", "VANILLA JS"]),
-        ("card_cache.svg", "17", "CACHE ANALYSIS", "SYSTEMS LAB", "Cache architecture simulator evaluating LRU in Ripes.", ["RIPES", "LRU CACHE", "ASSEMBLY"]),
-        ("card_pharmacy.svg", "18", "PHARMACY MANAGEMENT", "DATABASE & SQL", "Relational inventory, supplier & sales transaction DBMS.", ["SQL", "RELATIONAL", "DBMS"]),
-        ("card_wireless.svg", "19", "WIRELESS POWER", "HARDWARE & IOT", "Inductive contactless energy transfer model.", ["HARDWARE", "INDUCTIVE", "IOT"]),
+        # Row 1: Top Flagships
+        ("card_roamio.svg", "01", "ROAMIO", "FULL-STACK / MAPS", "Global travel planner with deterministic k-means++ itineraries, MapLibre maps & 3D globe.", "LIVE DEPLOYMENT // VERCEL", ["NEXT.JS", "TYPESCRIPT", "SUPABASE"]),
+        ("card_silentindex.svg", "02", "THE SILENCE INDEX", "HERITAGE / AUDIT", "Heritage documentation auditing exposing coverage gaps with provenance & spatial maps.", "3RD PRIZE ART//CODE '26 // TEAM OF 2", ["NEXT.JS", "FASTAPI", "SQLITE"]),
+        ("card_drugrecall.svg", "03", "DRUG RECALL MONITOR", "AGENTIC SAFETY", "Bounded workflow screening medicines vs CDSCO & US FDA recalls with human approval.", "25 TESTS // NOT MEDICAL ADVICE", ["FASTAPI", "REACT", "SQLALCHEMY"]),
+        # Row 2: Flagships
+        ("card_nps.svg", "04", "NPS SAATHI", "RAG / FINTECH", "Pension policy Q&A (FAISS RAG), Monte Carlo projections & multilingual voice prototype.", "1ST RUNNER-UP PFRDA // BACKEND", ["PYTHON", "FASTAPI", "FAISS"]),
+        ("card_aegis.svg", "05", "AEGIS.DV", "HEALTH ANALYTICS", "Hospital ops analytics on 101,766 encounters across 4 Tableau dashboards & KPI checks.", "INFOSYS 7.0 // 22 TESTS (SOLO)", ["PYTHON", "PANDAS", "TABLEAU"]),
+        ("card_roadsense.svg", "06", "ROADSENSE AI", "COMPUTER VISION", "Road-damage detection & inspection-priority platform built around RDD2022.", "1ST PRIZE SEM 5 PROJECT EXPO", ["PYTHON", "PYTORCH", "YOLO"]),
+        # Row 3: AI/ML & Security
+        ("card_lucralens.svg", "07", "LUCRALENS AI", "AI & ML", "Corporate revenue regression explorer built with Random Forest in Streamlit.", "ACADEMIC / ML PROTOTYPE", ["PYTHON", "SCIKIT-LEARN", "STREAMLIT"]),
+        ("card_nids.svg", "08", "NETWORK INTRUSION AI", "SECURITY & ML", "Network attack classifier paired with plain-language AI-generated explanations.", "RANDOM FOREST // SECURITY", ["PYTHON", "SCIKIT-LEARN", "NLP"]),
+        ("card_modis.svg", "09", "DEFORESTATION ML", "REMOTE SENSING", "Satellite-based forest cover change analysis using MODIS geospatial datasets.", "SHELL x EDUNET // AICTE", ["PYTHON", "PANDAS", "MODIS"]),
+        # Row 4: Web & APIs
+        ("card_pocketplans.svg", "10", "POCKET PLANS", "APIS & ROUTING", "Travel itinerary planner combining Geoapify places and OpenWeatherMap forecasts.", "API INTEGRATION PROTOTYPE", ["FASTAPI", "GEOAPIFY", "WEATHER"]),
+        ("card_foodsync.svg", "11", "FOODSYNC / FOODHUB", "BACKEND DEV", "Smart restaurant management & ordering workflows powered by REST endpoints.", "FULL-STACK WEB APP", ["JAVA", "SPRING BOOT", "REST"]),
+        ("card_noteverse.svg", "12", "NOTEVERSE", "UI & STATE", "Lightweight browser notes organizer with interactive DOM and local persistence.", "FRONTEND PROJECT", ["JAVASCRIPT", "HTML5", "CSS3"]),
+        # Row 5: Applied ML & Vision
+        ("card_cloak.svg", "13", "INVISIBILITY CLOAK", "COMPUTER VISION", "Real-time HSV color masking and background replacement pipeline using OpenCV.", "OPENCV EXPERIMENT", ["PYTHON", "OPENCV", "NUMPY"]),
+        ("card_salary.svg", "14", "SALARY PREDICTOR", "REGRESSION ML", "Interactive compensation regression explorer built for empirical role datasets.", "IBM SKILLSBUILD PROJECT", ["PYTHON", "STREAMLIT", "PANDAS"]),
+        ("card_fitplan.svg", "15", "FITPLAN.AI", "HEALTH ML", "Personalized fitness analytics & tracking capstone for Infosys Springboard.", "COLLABORATIVE PROJECT", ["PYTHON", "SCIKIT-LEARN", "JUPYTER"]),
+        # Row 6: Foundations & Labs
+        ("card_keylogger.svg", "16", "KEYLOGGER LAB", "SECURITY LAB", "Controlled keystroke telemetry capture tool for defensive security study.", "VOIS x EDUNET // AICTE", ["PYTHON", "PYNPUT", "LINUX"]),
+        ("card_diabetes.svg", "17", "DIABETES PREDICTOR", "CLINICAL ML", "Risk classification workflow trained on structured clinical feature vectors.", "EDUCATIONAL PROTOTYPE", ["PYTHON", "SCIKIT-LEARN", "STREAMLIT"]),
+        ("card_quiz.svg", "18", "ELOQUENT QUIZ APP", "FRONTEND DEV", "Interactive responsive quiz interface engineered with vanilla HTML, CSS & JS.", "AICTE FWD PROJECT", ["HTML5", "CSS3", "JAVASCRIPT"]),
     ]
 
-    w, h = 310, 215
-    for filename, idx, title, category, blurb, chips in projects:
+    w, h = 310, 198
+    for filename, idx, title, category, blurb, badge, chips in projects:
+        # Auto-fit Anton title within 278px
+        title_size = 20
+        while title_size > 15 and measure_text(FONT_ANTON, title, title_size, tracking=0.03) > 276:
+            title_size -= 1
+
         chip_xml = ""
         cx = 16
         for c in chips:
-            cw = measure_text(FONT_INTER, c, 8, tracking=0.08) + 14
+            cw = measure_text(FONT_INTER, c, 8, tracking=0.07) + 14
+            if cx + cw > 294:
+                break
             chip_xml += f"""
-            <rect x="{cx}" y="{126}" width="{cw}" height="20" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
-            {text_path(FONT_INTER, c, cx+7, 140, 8, fill=COLOR_WHITE, tracking=0.08)}
+            <rect x="{cx}" y="156" width="{cw:.1f}" height="22" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+            {text_path(FONT_INTER, c, cx + cw/2, 170, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.07)}
             """
             cx += cw + 6
 
+        wrapped_blurb = render_wrapped_text(
+            FONT_INTER, blurb, 16, 91, 9, max_width=278, line_height=13.5,
+            fill=COLOR_GREY_MUTED, tracking=0.025, max_lines=2
+        )
+
+        # Distinguish verified live badge color
+        badge_fill = COLOR_RED_HOT if ("LIVE" in badge or "1ST" in badge or "3RD" in badge) else COLOR_WHITE
+
         inner = f"""
-        <rect class="card-hover" x="6" y="6" width="298" height="203" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-        <line x1="6" y1="36" x2="304" y2="36" stroke="{COLOR_BORDER}" stroke-width="1"/>
-        {text_path(FONT_INTER, f"PROJECT // {idx}", 16, 25, 9, fill=COLOR_RED_HOT, tracking=0.15)}
-        {text_path(FONT_INTER, category, 180, 25, 8.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
-        
-        {text_path(FONT_ANTON, title, 16, 68, 20, fill=COLOR_WHITE, tracking=0.03)}
-        {text_path(FONT_INTER, blurb, 16, 95, 9, fill=COLOR_GREY_MUTED, tracking=0.03)}
+        <rect class="card-hover" x="4" y="4" width="302" height="190" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+        <line x1="4" y1="34" x2="306" y2="34" stroke="{COLOR_BORDER}" stroke-width="1"/>
+        {text_path(FONT_INTER, f"PROJECT // {idx}", 16, 23, 8.5, fill=COLOR_RED_HOT, tracking=0.14)}
+        {text_path(FONT_INTER, category, 294, 23, 8, fill=COLOR_GREY_MUTED, anchor="end", tracking=0.09)}
+
+        {text_path(FONT_ANTON, title, 16, 65, title_size, fill=COLOR_WHITE, tracking=0.03)}
+        {wrapped_blurb}
+
+        <line x1="16" y1="122" x2="294" y2="122" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+        {text_path(FONT_INTER, badge, 16, 141, 8, fill=badge_fill, tracking=0.08)}
         {chip_xml}
-
-        <!-- Visual action indicators inside card -->
-        <rect x="16" y="165" width="68" height="22" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
-        {text_path(FONT_INTER, "⌥ REPO", 50, 179, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.1)}
-
-        <rect x="90" y="165" width="100" height="22" rx="4" fill="{COLOR_CARD}" stroke="{COLOR_BORDER_HOT}" stroke-width="0.8"/>
-        {text_path(FONT_INTER, "⚡ VERCEL / LIVE", 140, 179, 8, fill=COLOR_RED_HOT, anchor="middle", tracking=0.1)}
         """
         (ASSETS_DIR / "work" / filename).write_text(svg_wrapper(w, h, inner))
         print(f"Generated {filename}")
 
-    # Generate Dedicated Pill Buttons for Repo & Live
+    # Additional academic/hardware works without standalone public repos
+    add_w, add_h = 1000, 148
+    add_items = [
+        ("SYSTEMS LAB", "CACHE PERFORMANCE ANALYSIS", "Cache simulator evaluating LRU & Random replacement and CPI metrics using Ripes.", ["RIPES", "ASSEMBLY", "CACHE"]),
+        ("DATABASE // ONGOING", "PHARMACY MANAGEMENT SYSTEM", "Relational inventory, supplier & sales transaction DBMS under active development.", ["SQL", "SCHEMA DESIGN", "DBMS"]),
+        ("HARDWARE & IOT", "WIRELESS POWER TRANSFER", "Inductive coupling contactless energy transfer prototype built for hardware lab.", ["INDUCTIVE", "HARDWARE", "IOT"]),
+    ]
+    add_xml = f'{text_path(FONT_INTER, "ADDITIONAL ACADEMIC & HARDWARE WORKS  //  NO STANDALONE PUBLIC REPOSITORY", 30, 22, 9.5, fill=COLOR_RED_HOT, tracking=0.13)}'
+    for i, (cat, title, desc, chips) in enumerate(add_items):
+        x = 30 + i * 320
+        tw_chip_x = 16
+        c_xml = ""
+        for c in chips:
+            cw = measure_text(FONT_INTER, c, 7.5, tracking=0.07) + 12
+            c_xml += f"""
+            <rect x="{tw_chip_x}" y="82" width="{cw:.1f}" height="19" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+            {text_path(FONT_INTER, c, tw_chip_x + cw/2, 94.5, 7.5, fill=COLOR_WHITE, anchor="middle", tracking=0.07)}
+            """
+            tw_chip_x += cw + 5
+        add_xml += f"""
+        <g transform="translate({x}, 32)">
+          <rect class="card-hover" x="0" y="0" width="300" height="108" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+          {text_path(FONT_INTER, cat, 16, 20, 8, fill=COLOR_GREY_MUTED, tracking=0.11)}
+          {text_path(FONT_ANTON, title, 16, 42, 16, fill=COLOR_WHITE, tracking=0.02)}
+          {render_wrapped_text(FONT_INTER, desc, 16, 58, 8.5, max_width=268, line_height=11.5, fill=COLOR_GREY_MUTED, tracking=0.02, max_lines=2)}
+          {c_xml}
+        </g>
+        """
+    (ASSETS_DIR / "work" / "additional_works.svg").write_text(svg_wrapper(add_w, add_h, add_xml))
+    print("Generated additional_works.svg")
+
+    # Dedicated consistent Pill Buttons for Repo & Live Demo (identical dimensions!)
     buttons_work = [
-        ("btn_repo.svg", "⌥ GITHUB REPO", 94, COLOR_BORDER, COLOR_WHITE),
-        ("btn_live.svg", "⚡ VERCEL APP", 96, COLOR_BORDER_HOT, COLOR_RED_HOT),
+        ("btn_repo.svg", "GITHUB REPO", 108, COLOR_BORDER, COLOR_WHITE),
+        ("btn_live.svg", "LIVE DEMO", 108, COLOR_BORDER_HOT, COLOR_RED_HOT),
     ]
     for fname, lbl, bw, bc, tc in buttons_work:
         bh = 26
@@ -546,7 +596,7 @@ def generate_all_project_cards():
     </style>
   </defs>
   <rect class="btn" x="1" y="1" width="{bw-2}" height="{bh-2}" rx="4" fill="{COLOR_CARD}" stroke="{bc}" stroke-width="1"/>
-  {text_path(FONT_INTER, lbl, bw/2, 17, 8.5, fill=tc, anchor="middle", tracking=0.1)}
+  {text_path(FONT_INTER, lbl, bw/2, 16.5, 8.5, fill=tc, anchor="middle", tracking=0.11)}
 </svg>"""
         (ASSETS_DIR / "work" / fname).write_text(btn_xml)
         print(f"Generated {fname}")
