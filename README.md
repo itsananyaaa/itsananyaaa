@@ -293,7 +293,7 @@
 <!-- 06 // TECHNICAL STACK (9 VERIFIED CATEGORIES)                     -->
 <!-- ================================================================= -->
 
-<img src="assets/stack/stack_grid.svg" width="100%" alt="06 // Technical Stack: Programming Languages, AI/ML, GenAI & Retrieval, Backend & APIs, Frontend Dev, Databases, Data & Visualisation, Tools & Platforms, Core Computer Science">
+<img src="assets/stack/stack_grid.svg" width="100%" alt="06 // Technical Stack (80 evidence-verified skills across 9 categories): Programming Languages, AI/ML, GenAI & Retrieval, Backend & APIs, Frontend Development, Databases & ORMs, Data & Visualisation, Tools & Platforms, Core Computer Science">
 
 <!-- ================================================================= -->
 <!-- 07 // ACTIVITY SKYLINE (3D ISOMETRIC SNAPSHOT)                    -->
