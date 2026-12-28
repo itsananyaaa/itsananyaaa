@@ -676,7 +676,7 @@ def generate_skyline():
     longest_streak = manifest["longest_streak_days"]
 
     header = f"""
-    {text_path(FONT_INTER, "05 // GITHUB LIVING RECORD", 50, 38, 11, fill=COLOR_RED_HOT, tracking=0.15)}
+    {text_path(FONT_INTER, "07 // GITHUB LIVING RECORD", 50, 38, 11, fill=COLOR_RED_HOT, tracking=0.15)}
     {text_path(FONT_ANTON, "AUTHENTIC 3D CONTRIBUTION SKYLINE", 50, 75, 32, fill=COLOR_WHITE, tracking=0.03)}
     {text_path(FONT_INTER, f"{total_contributions} CONTRIBUTIONS (NOV 2025 - NOV 2026) // SNAPSHOT", 50, 98, 10, fill=COLOR_GREY_MUTED, tracking=0.09)}
     
