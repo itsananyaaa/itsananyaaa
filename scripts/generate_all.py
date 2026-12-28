@@ -980,36 +980,36 @@ def generate_timeline():
 # 12. OFF-DUTY BENTO (WITH BOBBY THE CAT)
 # ==========================================
 def generate_offduty():
-    w, h = 1000, 220
+    w, h = 1000, 212
     fav_title = 'FAVOURITE: "NEVER LIE"'
     inner = f"""
-    <rect class="card-hover" x="30" y="20" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "08 // PET COMPANION", 45, 48, 10, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "BOBBY THE CAT", 45, 85, 24, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_INTER, "FELINE CHIEF AUDITOR", 45, 112, 10, fill=COLOR_RED_HOT, tracking=0.08)}
-    <line x1="45" y1="128" x2="235" y2="128" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "Dedicated pet lover & proud cat parent.", 45, 155, 9.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="30" y="16" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "12 // PET COMPANION", 45, 44, 9.5, fill=COLOR_RED_HOT, tracking=0.13)}
+    {text_path(FONT_ANTON, "BOBBY THE CAT", 45, 81, 22, fill=COLOR_WHITE, tracking=0.03)}
+    {text_path(FONT_INTER, "FELINE CHIEF AUDITOR", 45, 106, 9.5, fill=COLOR_RED_HOT, tracking=0.08)}
+    <line x1="45" y1="122" x2="235" y2="122" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {render_wrapped_text(FONT_INTER, "Dedicated pet lover & proud cat parent.", 45, 146, 9, max_width=190, line_height=12.5, fill=COLOR_GREY_MUTED, tracking=0.03, max_lines=2)}
 
-    <rect class="card-hover" x="270" y="20" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "08 // READING LIST", 285, 48, 10, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "FREIDA MCFADDEN", 285, 85, 22, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_INTER, fav_title, 285, 112, 10, fill=COLOR_RED_HOT, tracking=0.08)}
-    <line x1="285" y1="128" x2="475" y2="128" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "Psychological thrillers & puzzle mysteries.", 285, 155, 9.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="270" y="16" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "12 // READING LIST", 285, 44, 9.5, fill=COLOR_RED_HOT, tracking=0.13)}
+    {text_path(FONT_ANTON, "FREIDA MCFADDEN", 285, 81, 21, fill=COLOR_WHITE, tracking=0.03)}
+    {text_path(FONT_INTER, fav_title, 285, 106, 9.5, fill=COLOR_RED_HOT, tracking=0.08)}
+    <line x1="285" y1="122" x2="475" y2="122" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {render_wrapped_text(FONT_INTER, "Psychological thrillers & puzzle mysteries.", 285, 146, 9, max_width=190, line_height=12.5, fill=COLOR_GREY_MUTED, tracking=0.03, max_lines=2)}
 
-    <rect class="card-hover" x="510" y="20" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "08 // RHETORIC", 525, 48, 10, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "DEBATE & ORATORY", 525, 85, 22, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_INTER, "SYNAPSE CHAMPION", 525, 112, 10, fill=COLOR_WHITE, tracking=0.08)}
-    <line x1="525" y1="128" x2="715" y2="128" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "Parliamentary debate & competitive rhetoric.", 525, 155, 9.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="510" y="16" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "12 // RHETORIC", 525, 44, 9.5, fill=COLOR_RED_HOT, tracking=0.13)}
+    {text_path(FONT_ANTON, "DEBATE & ORATORY", 525, 81, 21, fill=COLOR_WHITE, tracking=0.03)}
+    {text_path(FONT_INTER, "SYNAPSE CHAMPION", 525, 106, 9.5, fill=COLOR_WHITE, tracking=0.08)}
+    <line x1="525" y1="122" x2="715" y2="122" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {render_wrapped_text(FONT_INTER, "Parliamentary debate & competitive rhetoric.", 525, 146, 9, max_width=190, line_height=12.5, fill=COLOR_GREY_MUTED, tracking=0.03, max_lines=2)}
 
-    <rect class="card-hover" x="750" y="20" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "08 // ECOSYSTEM", 765, 48, 10, fill=COLOR_RED_HOT, tracking=0.15)}
-    {text_path(FONT_ANTON, "COMMUNITY LEAD", 765, 85, 22, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_INTER, "TINKERHUB // FOSS", 765, 112, 10, fill=COLOR_RED_HOT, tracking=0.08)}
-    <line x1="765" y1="128" x2="955" y2="128" stroke="{COLOR_BORDER}" stroke-width="1"/>
-    {text_path(FONT_INTER, "Hackathons, peer learning & mentorship.", 765, 155, 9.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+    <rect class="card-hover" x="750" y="16" width="220" height="180" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "12 // ECOSYSTEM", 765, 44, 9.5, fill=COLOR_RED_HOT, tracking=0.13)}
+    {text_path(FONT_ANTON, "COMMUNITY LEAD", 765, 81, 21, fill=COLOR_WHITE, tracking=0.03)}
+    {text_path(FONT_INTER, "TINKERHUB // FOSS", 765, 106, 9.5, fill=COLOR_RED_HOT, tracking=0.08)}
+    <line x1="765" y1="122" x2="955" y2="122" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {render_wrapped_text(FONT_INTER, "Hackathons, peer learning & mentorship.", 765, 146, 9, max_width=190, line_height=12.5, fill=COLOR_GREY_MUTED, tracking=0.03, max_lines=2)}
     """
     svg = svg_wrapper(w, h, inner)
     (ASSETS_DIR / "offduty" / "offduty_bento.svg").write_text(svg)
