@@ -1,7 +1,7 @@
 <div align="center">
-
+       
 <!-- ================================================================= -->
-<!-- 00 // HERO BANNER                                                 -->
+<!-- 00 // HERO BANNER HERE ONLY FOR CENTRICITY AND UNDERSTANDING                                         -->
 <!-- ================================================================= -->
 
 <picture>
@@ -303,7 +303,7 @@
 <!-- 13 // SAY HI & LINKS                                              -->
 <!-- ================================================================= -->
 
-<img src="assets/closing/closing_hero.svg" width="100%" alt="13 // Let's Build Something Real">
+<img src="assets/closing/closing_hero.svg" width="100%" alt="13 // Let's Build Something Real!">
 
 <p align="center">
   <a href="https://raw.githubusercontent.com/itsananyaaa/itsananyaaa/main/Ananya_Biju_Resume_2026.pdf">
