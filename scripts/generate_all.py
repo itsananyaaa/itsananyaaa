@@ -329,25 +329,25 @@ def generate_numbers():
 # 3. ORGANIZATIONS (FULL CARD FORMAT)
 # ==========================================
 def generate_organizations():
-    w, h = 1000, 230
+    w, h = 1000, 232
     orgs = [
-        ("TINKERHUB CCE", "CORE VOLUNTEER", "Grassroots peer learning & tech mentorship."),
-        ("CODE ASSOCIATION", "TECHNICAL LEAD", "Leading systems labs, workshops & hackathons."),
-        ("CODE ASSOCIATION", "CONTENT WRITER", "Authored technical articles & architecture guides."),
-        ("CCE WEBSITE TEAM", "WEB ENGINEERING", "Core design & full-stack development of portals."),
-        ("CCE NEWSLETTER TEAM", "EDITORIAL LEAD", "Curating technical achievements & tech interviews."),
-        ("CCE OUTREACH TEAM", "EXTERNAL RELATIONS", "Forging relationships with engineering summits."),
-        ("CCE TECH MAGAZINE", "EDITORIAL BOARD", "Annual technical publication curation & review."),
-        ("CSE DEPT ASSOCIATION", "CORE COMMITTEE", "Student body leadership & symposium execution."),
+        ("CODE ASSOCIATION", "TECH LEAD // ~1 YEAR", "Systems labs, workshops & technical initiatives."),
+        ("CODE ASSOCIATION", "CONTENT WRITER", "Current team member writing technical content."),
+        ("TINKERHUB CCE", "CORE VOLUNTEER", "Peer learning, hackathons & campus outreach."),
+        ("CCE WEBSITE TEAM", "WEB CONTRIBUTOR", "Design & development support for web portals."),
+        ("CCE NEWSLETTER", "EDITORIAL TEAM", "Curating student milestones & tech stories."),
+        ("CCE OUTREACH TEAM", "OUTREACH TEAM", "Coordinating with external tech communities."),
+        ("CCE TECH MAGAZINE", "MAGAZINE TEAM", "Contributing to annual technical publication."),
+        ("STUDENT COMMUNITIES", "EVENT SUPPORT", "Logistics & coordination across campus events."),
     ]
 
     cards = ""
     col_w = 224
-    row_h = 92
+    row_h = 94
     x_gap = 16
     y_gap = 16
     start_x = 30
-    start_y = 15
+    start_y = 14
 
     for i, (org, role, desc) in enumerate(orgs):
         col = i % 4
@@ -358,15 +358,15 @@ def generate_organizations():
         cards += f"""
         <g transform="translate({x}, {y})">
           <rect class="card-hover" x="0" y="0" width="{col_w}" height="{row_h}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, role, 14, 22, 9, fill=COLOR_RED_HOT, tracking=0.12)}
-          {text_path(FONT_ANTON, org, 14, 46, 16, fill=COLOR_WHITE, tracking=0.03)}
-          {text_path(FONT_INTER, desc, 14, 68, 8.5, fill=COLOR_GREY_MUTED, tracking=0.03)}
+          {text_path(FONT_INTER, role, 14, 22, 8.5, fill=COLOR_RED_HOT, tracking=0.11)}
+          {text_path(FONT_ANTON, org, 14, 44, 15.5, fill=COLOR_WHITE, tracking=0.025)}
+          {render_wrapped_text(FONT_INTER, desc, 14, 62, 8.5, max_width=col_w-28, line_height=11.5, fill=COLOR_GREY_MUTED, tracking=0.02, max_lines=2)}
         </g>
         """
 
     svg = svg_wrapper(w, h, cards)
     (ASSETS_DIR / "organizations" / "orgs_cards.svg").write_text(svg)
-    print("Generated orgs_cards.svg with 8 full cards")
+    print("Generated orgs_cards.svg with wrapped text and accurate roles")
 
 
 # ==========================================
@@ -606,41 +606,58 @@ def generate_all_project_cards():
 # 6. ENRICHED TECH STACK (6 PRIORITIZED PANELS)
 # ==========================================
 def generate_stack():
-    w, h = 1000, 520
+    w, h = 1000, 456
+    # Exact 9 verified categories in a clean 3x3 grid
     panels = [
-        ("01 // PROGRAMMING LANGUAGES", ["PYTHON", "JAVA", "C", "JAVASCRIPT", "TYPESCRIPT", "SQL", "SHELL SCRIPTING", "HTML5", "CSS3", "LATEX", "CODING"], 30, 20, 460, 150),
-        ("02 // AI, MACHINE LEARNING & COMPUTER VISION", ["MACHINE LEARNING", "DEEP LEARNING", "PYTORCH", "TENSORFLOW", "YOLO", "OPENCV", "CNN", "NLP", "GENERATIVE AI", "GEMINI", "PROMPT ENGINEERING", "CHATBOT DEV"], 510, 20, 460, 150),
-        ("03 // DATA SCIENCE & ANALYTICS", ["DATA SCIENCE", "DATA ANALYSIS", "DATA CLEANING", "DATA PREPARATION", "DATA PREPROCESSING", "PANDAS", "NUMPY", "SCIKIT-LEARN", "MATPLOTLIB", "GOOGLE COLAB", "STREAMLIT"], 30, 185, 460, 150),
-        ("04 // CORE CS & SYSTEMS", ["DATA STRUCTURES", "ALGORITHMS", "OOP", "DBMS CONCEPTS", "OPERATING SYSTEMS", "COMPUTER NETWORKS", "AGILE & WATERFALL", "CYBERSECURITY"], 510, 185, 460, 150),
-        ("05 // WEB, APIS & BACKEND DEV", ["FULL STACK DEV", "FRONTEND DEV", "BACKEND DEV", "WEB DEVELOPMENT", "REACT.JS", "SPRING BOOT", "FASTAPI", "REST APIS", "DEBUGGING", "CODE OPTIMIZATION", "VERSION CONTROL"], 30, 350, 460, 150),
-        ("06 // TOOLS, PLATFORMS & LEADERSHIP", ["GIT & GITHUB", "VS CODE", "KALI LINUX", "VIRTUALBOX", "OVERLEAF", "CANVA", "PROJECT MANAGEMENT", "TEAM BUILDING", "LEADERSHIP", "PUBLIC SPEAKING", "CREATIVE PROBLEM SOLVING"], 510, 350, 460, 150),
+        ("01 // PROGRAMMING LANGUAGES", ["PYTHON", "JAVA", "C", "TYPESCRIPT", "JAVASCRIPT", "SQL", "SHELL", "HTML5", "CSS3"]),
+        ("02 // AI / MACHINE LEARNING", ["PYTORCH", "TENSORFLOW", "SCIKIT-LEARN", "YOLO", "OPENCV", "CNNS", "NLP"]),
+        ("03 // GENAI & RETRIEVAL", ["RAG", "FAISS", "GEMINI API", "PROMPT ENG.", "AGENTIC WORKFLOWS"]),
+        ("04 // BACKEND & APIS", ["FASTAPI", "SPRING BOOT", "SQLALCHEMY", "REST APIS", "ALEMBIC", "PYTEST"]),
+        ("05 // FRONTEND DEV", ["NEXT.JS", "REACT.JS", "TAILWIND CSS", "BOOTSTRAP", "MAPLIBRE GL", "MOTION"]),
+        ("06 // DATABASES", ["POSTGRESQL", "SQLITE", "SUPABASE", "MYSQL", "SCHEMA DESIGN"]),
+        ("07 // DATA & VISUALISATION", ["PANDAS", "NUMPY", "MATPLOTLIB", "TABLEAU", "HYPER API", "ECHARTS GL", "STREAMLIT"]),
+        ("08 // TOOLS & PLATFORMS", ["GIT & GITHUB", "LINUX / KALI", "VS CODE", "VIRTUALBOX", "VERCEL", "OVERLEAF"]),
+        ("09 // CORE COMPUTER SCIENCE", ["DSA", "OOP", "OPERATING SYSTEMS", "DBMS", "NETWORKS", "CACHE / RIPES"]),
     ]
 
+    col_w = 300
+    row_h = 132
+    x_gap = 20
+    y_gap = 16
+    start_x = 30
+    start_y = 14
+
     panel_xml = ""
-    for title, items, px, py, pw, ph in panels:
+    for i, (title, items) in enumerate(panels):
+        col = i % 3
+        row = i // 3
+        px = start_x + col * (col_w + x_gap)
+        py = start_y + row * (row_h + y_gap)
+
         chip_xml = ""
-        x = px + 18
-        y = py + 48
+        x = px + 14
+        y = py + 44
         for it in items:
-            tw = measure_text(FONT_INTER, it, 8.5, tracking=0.08) + 16
-            if x + tw > px + pw - 18:
-                x = px + 18
-                y += 30
+            tw = measure_text(FONT_INTER, it, 8, tracking=0.07) + 14
+            if x + tw > px + col_w - 14:
+                x = px + 14
+                y += 26
             chip_xml += f"""
-            <rect x="{x}" y="{y}" width="{tw}" height="22" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
-            {text_path(FONT_INTER, it, x+8, y+15, 8.5, fill=COLOR_WHITE, tracking=0.08)}
+            <rect x="{x}" y="{y}" width="{tw:.1f}" height="20" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+            {text_path(FONT_INTER, it, x + tw/2, y + 13.5, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.07)}
             """
-            x += tw + 6
+            x += tw + 5
 
         panel_xml += f"""
-        <rect class="card-hover" x="{px}" y="{py}" width="{pw}" height="{ph}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-        {text_path(FONT_INTER, title, px+20, py+30, 10, fill=COLOR_RED_HOT, tracking=0.15)}
+        <rect class="card-hover" x="{px}" y="{py}" width="{col_w}" height="{row_h}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+        {text_path(FONT_INTER, title, px+14, py+26, 9, fill=COLOR_RED_HOT, tracking=0.12)}
+        <line x1="{px+14}" y1="{py+34}" x2="{px+col_w-14}" y2="{py+34}" stroke="{COLOR_BORDER}" stroke-width="0.7"/>
         {chip_xml}
         """
 
     svg = svg_wrapper(w, h, panel_xml)
     (ASSETS_DIR / "stack" / "stack_grid.svg").write_text(svg)
-    print("Generated stack_grid.svg with prioritized skills")
+    print("Generated stack_grid.svg with 9 verified categories")
 
 
 # ==========================================
@@ -661,7 +678,7 @@ def generate_skyline():
     header = f"""
     {text_path(FONT_INTER, "05 // GITHUB LIVING RECORD", 50, 38, 11, fill=COLOR_RED_HOT, tracking=0.15)}
     {text_path(FONT_ANTON, "AUTHENTIC 3D CONTRIBUTION SKYLINE", 50, 75, 32, fill=COLOR_WHITE, tracking=0.03)}
-    {text_path(FONT_INTER, f"{total_contributions} VERIFIED CONTRIBUTIONS IN 2026 // 36 REPOSITORIES", 50, 98, 10.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
+    {text_path(FONT_INTER, f"{total_contributions} CONTRIBUTIONS (NOV 2025 - NOV 2026) // SNAPSHOT", 50, 98, 10, fill=COLOR_GREY_MUTED, tracking=0.09)}
     
     <g transform="translate(680, 20)">
       <rect class="card-hover" x="0" y="0" width="270" height="74" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
@@ -732,9 +749,9 @@ def generate_skyline():
     rendered_pillars = "\n".join([p[1] for p in pillars])
 
     landmark_months = [
-        ("NOV", 0), ("DEC", 3), ("JAN", 7), ("FEB", 12), ("MAR", 16),
-        ("APR", 20), ("MAY", 25), ("JUN", 29), ("JUL", 33), ("AUG", 38),
-        ("SEP", 42), ("OCT", 46), ("NOV", 51)
+        ("NOV '25", 0), ("DEC", 4), ("JAN '26", 8), ("FEB", 12), ("MAR", 17),
+        ("APR", 21), ("MAY", 25), ("JUN", 30), ("JUL", 34), ("AUG", 38),
+        ("SEP", 43), ("OCT", 47), ("NOV '26", 51)
     ]
 
     months_xml = ""
@@ -762,18 +779,33 @@ def generate_skyline():
 # 8. WINS & HONOURS (100% VISUAL CARDS)
 # ==========================================
 def generate_wins():
-    w, h = 1000, 505
+    w, h = 1000, 560
+
+    # Academic Excellence Bar (integrated cleanly, not a school marksheet)
+    acad_bar = f"""
+    <rect class="card-hover" x="30" y="12" width="940" height="62" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "ACADEMIC EXCELLENCE", 50, 34, 8.5, fill=COLOR_RED_HOT, tracking=0.14)}
+    {text_path(FONT_ANTON, "10.00 / 10.00 CGPA", 50, 59, 20, fill=COLOR_WHITE, tracking=0.02)}
+    <line x1="275" y1="24" x2="275" y2="62" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "SEMESTER CONSISTENCY", 295, 34, 8.5, fill=COLOR_GREY_MUTED, tracking=0.12)}
+    {text_path(FONT_ANTON, "4X 10.00 SGPA", 295, 59, 20, fill=COLOR_RED_HOT, tracking=0.02)}
+    <line x1="485" y1="24" x2="485" y2="62" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "CLASS XII // SENIOR SECONDARY", 505, 34, 8.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
+    {text_path(FONT_ANTON, "96.8%", 505, 59, 20, fill=COLOR_WHITE, tracking=0.02)}
+    <line x1="725" y1="24" x2="725" y2="62" stroke="{COLOR_BORDER}" stroke-width="1"/>
+    {text_path(FONT_INTER, "CLASS X // SECONDARY", 745, 34, 8.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
+    {text_path(FONT_ANTON, "96.6%", 745, 59, 20, fill=COLOR_WHITE, tracking=0.02)}
+    """
+
     wins = [
-        ("1ST PRIZE WINNER", "DESIGN FOR HER IDEATHON", "2026", "State-level women in technology product innovation champion.", COLOR_RED_HOT),
-        ("FIRST RUNNER-UP", "PFRDA HACKATHON // IIT KANPUR", "MAR 2026", "National runner-up in fintech & pension analytics hackathon.", COLOR_WHITE),
-        ("PRE-INCUBATION SELECT", "SHE BUILDS TECH 3.0", "2026", "Selected for startup acceleration & technological pre-incubation.", COLOR_RED_HOT),
-        ("1ST PRIZE // SYNAPSE", "DEBATE CHAMPIONSHIP", "JAN 2026", "First prize in inter-collegiate parliamentary debate competition.", COLOR_WHITE),
-        ("3RD PRIZE", "BUSINESS PLAN PRESENTATION", "2025", "Podium finish in commercial viability & product strategy contest.", COLOR_WHITE),
-        ("3RD PRIZE // TECHLETICS", "MICROPRESENTATION LEAGUE", "AUG 2025", "Podium finish in technical research communication contest.", COLOR_WHITE),
-        ("2ND PRIZE // ARGUMENT ARENA", "REGIONAL DEBATE LEAGUE", "FEB 2025", "Runner-up in Oxford-style structured debate tournament.", COLOR_WHITE),
-        ("BEST PERFORMER AWARD", "GEC THRISSUR // AI/ML", "2025", "Top performance honor in applied AI & ML summer internship.", COLOR_WHITE),
-        ("PATENT FILED", "GUARDIAN WING SYSTEM", "APR 2026", "Indian Patent Application No. 202641048328 for fleet edge AI.", COLOR_WHITE),
-        ("STATE FINALIST", "YOUNG INNOVATORS PROGRAMME", "2025", "K-DISC state-level innovator & prototype grant finalist.", COLOR_WHITE),
+        ("FIRST RUNNER-UP", "PFRDA INNOVATE4NPS // IIT KANPUR", "2026", "NPS Saathi — backend RAG & pension analytics prototype.", COLOR_RED_HOT),
+        ("FIRST PRIZE // SAHAI", "DESIGN FOR HER // IEEE GEC BARTON HILL", "2026", "Idea pitching competition winner (concept, not clinically deployed).", COLOR_WHITE),
+        ("FIRST PRIZE // ROADSENSE AI", "SEMESTER 5 CSE PROJECT EXPO", "2026", "Top project award for road-damage detection & prioritization.", COLOR_RED_HOT),
+        ("THIRD PRIZE // SILENCE INDEX", "ART//CODE VIRTUAL HACKATHON", "2026", "Team of 2 — heritage omission auditing & spatial cartography.", COLOR_WHITE),
+        ("PATENT APPLICATION FILED", "INDIAN PATENT // APP NO. 202641048328", "APR 2026", "Guardian Wing fleet intelligence (application filed, not granted).", COLOR_WHITE),
+        ("BEST PERFORMER AWARD", "GEC THRISSUR AI & ML INTERNSHIP", "JUN 2026", "Recognized for applied AI & ML summer internship performance.", COLOR_WHITE),
+        ("SELECTED // PRE-INCUBATION", "KSUM SHE BUILDS & SBT 3.0", "2026", "Selected for KSUM She Builds Hackathon & She Builds Tech 3.0.", COLOR_WHITE),
+        ("SHORTLISTED // YIP & SIH", "K-DISC YIP 2026 // SIH 2025", "2025-26", "YIP 2026 shortlist & SIH 2025 internal-round shortlist.", COLOR_WHITE),
     ]
 
     tiles = ""
@@ -781,32 +813,51 @@ def generate_wins():
         col = i % 2
         row = i // 2
         x = 30 + col * 480
-        y = 15 + row * 96
+        y = 88 + row * 94
 
         tiles += f"""
         <g transform="translate({x}, {y})">
-          <rect class="card-hover" x="0" y="0" width="460" height="84" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, f"{org} // {date}", 20, 22, 9.5, fill=COLOR_GREY_MUTED, tracking=0.1)}
-          {text_path(FONT_ANTON, title, 20, 48, 20, fill=accent, tracking=0.03)}
-          {text_path(FONT_INTER, blurb, 20, 68, 9.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
+          <rect class="card-hover" x="0" y="0" width="460" height="82" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+          {text_path(FONT_INTER, f"{org} // {date}", 18, 22, 8.5, fill=COLOR_GREY_MUTED, tracking=0.09)}
+          {text_path(FONT_ANTON, title, 18, 46, 18.5, fill=accent, tracking=0.025)}
+          {render_wrapped_text(FONT_INTER, blurb, 18, 66, 8.8, max_width=424, line_height=11.5, fill=COLOR_GREY_MUTED, tracking=0.02, max_lines=1)}
         </g>
         """
 
-    svg = svg_wrapper(w, h, tiles)
+    # Additional recognition row (4 compact cards)
+    extras = [
+        ("3RD PRIZE", "BUSINESS PLAN // AURACARE", "Commercial viability pitch"),
+        ("2ND PRIZE", "TECH TRIVIA // BEACHHACK S6", "Side-event quiz award"),
+        ("1ST // 2ND", "SYNAPSE // ARGUMENT ARENA", "Parliamentary & Oxford debate"),
+        ("3RD // TOP 10", "MICRO PRES. // FORTRESS OF FACTS", "Communication & quiz honors"),
+    ]
+    extra_xml = ""
+    for i, (rank, name, sub) in enumerate(extras):
+        x = 30 + i * 240
+        extra_xml += f"""
+        <g transform="translate({x}, 472)">
+          <rect class="card-hover" x="0" y="0" width="220" height="74" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+          {text_path(FONT_ANTON, rank, 14, 29, 17, fill=COLOR_RED_HOT, tracking=0.02)}
+          {text_path(FONT_INTER, name, 14, 47, 7.6, fill=COLOR_WHITE, tracking=0.05)}
+          {text_path(FONT_INTER, sub, 14, 62, 7.8, fill=COLOR_GREY_MUTED, tracking=0.02)}
+        </g>
+        """
+
+    svg = svg_wrapper(w, h, acad_bar + tiles + extra_xml)
     (ASSETS_DIR / "wins" / "wins_wall.svg").write_text(svg)
-    print("Generated wins_wall.svg with 10 full cards")
+    print("Generated wins_wall.svg with academic bar, 8 major wins & 4 additional recognitions")
 
 
 # ==========================================
 # 9. EVENTS COORDINATED (PROFESSIONAL CARDS)
 # ==========================================
 def generate_events():
-    w, h = 1000, 230
+    w, h = 1000, 240
     events = [
-        ("IMMERSIVEA '26", "MAIN COORDINATOR // VR SIMULATION", "Led planning, hardware setups & participant pipeline for 100+ attendees. Received widespread institutional appreciation."),
-        ("TECH BINGO", "LEAD COORDINATOR // TECHLETICS '26", "Mobilized and managed 100+ external and internal participants across high-tempo interactive technical problem-solving rounds."),
-        ("VIDGENESIS", "EVENT COORDINATOR // DIGITAL MEDIA", "Spearheaded evaluation rubrics, submission workflows & judging criteria for 30+ registered digital engineering creators."),
-        ("POSH ACT TALK", "ORGANIZER & COORDINATOR", "Managed session logistics, speaker relations & student engagement for women empowerment & legal awareness symposium."),
+        ("IMMERSIVEA '26", "MAIN COORDINATOR // VR SIMULATION", "Led planning, setup & coordination for 100+ participants. Received wide appreciation."),
+        ("TECH BINGO", "COORDINATOR // TECHLETICS '26", "Managed 100+ internal & external participants across interactive technical rounds."),
+        ("VIDGENESIS", "EVENT COORDINATOR // DIGITAL MEDIA", "Coordinated evaluation rubrics, submissions & judging for 30+ student creators."),
+        ("POSH ACT TALK", "SESSION COORDINATOR", "Managed logistics, speaker coordination & engagement for awareness symposium."),
     ]
 
     cards = ""
@@ -814,20 +865,20 @@ def generate_events():
         col = i % 2
         row = i // 2
         x = 30 + col * 480
-        y = 15 + row * 105
+        y = 14 + row * 108
 
         cards += f"""
         <g transform="translate({x}, {y})">
-          <rect class="card-hover" x="0" y="0" width="460" height="95" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, role, 20, 24, 9.5, fill=COLOR_RED_HOT, tracking=0.12)}
-          {text_path(FONT_ANTON, title, 20, 50, 20, fill=COLOR_WHITE, tracking=0.03)}
-          {text_path(FONT_INTER, desc, 20, 72, 9, fill=COLOR_GREY_MUTED, tracking=0.03)}
+          <rect class="card-hover" x="0" y="0" width="460" height="96" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+          {text_path(FONT_INTER, role, 20, 23, 9, fill=COLOR_RED_HOT, tracking=0.11)}
+          {text_path(FONT_ANTON, title, 20, 49, 20, fill=COLOR_WHITE, tracking=0.03)}
+          {render_wrapped_text(FONT_INTER, desc, 20, 68, 9, max_width=420, line_height=12.5, fill=COLOR_GREY_MUTED, tracking=0.02, max_lines=2)}
         </g>
         """
 
     svg = svg_wrapper(w, h, cards)
     (ASSETS_DIR / "events" / "events_cards.svg").write_text(svg)
-    print("Generated events_cards.svg")
+    print("Generated events_cards.svg with wrapped text")
 
 
 # ==========================================
@@ -873,47 +924,56 @@ def generate_hackathons():
 # 11. INTERNSHIP TIMELINE (FLOWCHART ONLY)
 # ==========================================
 def generate_timeline():
-    w, h = 1000, 290
+    w, h = 1000, 278
     stages = [
-        ("01", "INFOSYS", "Springboard 6.0 & 7.0", "AI/ML & Data Viz", "FitPlan Capstone"),
-        ("02", "GEC THRISSUR", "Summer Internship", "Applied AI/ML", "Best Performer"),
-        ("03", "VODAFONE", "VOIS x Edunet x AICTE", "Cybersecurity", "Keylogger System"),
-        ("04", "IBM SKILLSBUILD", "Edunet x AICTE", "Frontend Web Dev", "Quiz Platform"),
-        ("05", "SHELL", "Edunet x AICTE", "AI / Sustainability", "MODIS Detection"),
-        ("06", "IBM SKILLSBUILD", "Edunet x AICTE", "AI & Machine Learning", "Salary Predictor"),
-        ("07", "MICROSOFT", "Edunet x AICTE", "Foundations of AI", "Azure Vision & Bots"),
+        ("INT // 01", "INFOSYS 6.0", "Springboard Virtual", "AI / ML Internship", "FitPlan.ai Capstone"),
+        ("INT // 02", "INFOSYS 7.0", "Springboard Virtual", "Data Visualization", "Aegis.dv (22 Tests)"),
+        ("INT // 03", "GEC THRISSUR", "Summer Internship", "Applied AI / ML", "Best Performer '26"),
+        ("TRG // 04", "VOIS / VIF", "Edunet x AICTE", "Cybersecurity Prog.", "Keylogger Study"),
+        ("TRG // 05", "IBM SKILLSBUILD", "Edunet x AICTE", "Frontend / Web Prog.", "Quiz Application"),
+        ("TRG // 06", "SHELL", "Edunet x AICTE", "AI / ML Programme", "MODIS Detection"),
+        ("TRG // 07", "IBM SKILLSBUILD", "Edunet x AICTE", "AI / ML Programme", "Salary Predictor"),
     ]
 
     step_w = 132
-    start_x = 35
-    box_w = 124
+    start_x = 38
+    box_w = 122
     box_h = 160
     cards = ""
 
     for i, (num, partner, org, domain, project) in enumerate(stages):
         x = start_x + i * step_w
+        badge_col = COLOR_RED_HOT if num.startswith("INT") else COLOR_GREY_MUTED
         cards += f"""
-        <g transform="translate({x}, 40)">
-          <circle cx="{box_w/2}" cy="30" r="5" fill="{COLOR_RED_HOT}"/>
+        <g transform="translate({x}, 32)">
+          <circle cx="{box_w/2}" cy="30" r="5" fill="{badge_col}"/>
           <circle cx="{box_w/2}" cy="30" r="11" fill="none" stroke="{COLOR_BORDER}" stroke-width="1"/>
           
           <rect class="card-hover" x="0" y="55" width="{box_w}" height="{box_h}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, f"PRG // {num}", 14, 76, 9, fill=COLOR_RED_HOT, tracking=0.15)}
-          {text_path(FONT_ANTON, partner, 14, 102, 16, fill=COLOR_WHITE, tracking=0.03)}
-          {text_path(FONT_INTER, org, 14, 122, 8.5, fill=COLOR_GREY_MUTED, tracking=0.04)}
-          {text_path(FONT_INTER, domain, 14, 140, 8.5, fill=COLOR_RED_ACCENT, tracking=0.04)}
-          <line x1="14" y1="156" x2="{box_w - 14}" y2="156" stroke="{COLOR_BORDER}" stroke-width="1"/>
-          {text_path(FONT_INTER, project, 14, 182, 8.5, fill=COLOR_WHITE, tracking=0.04)}
+          {text_path(FONT_INTER, num, 12, 76, 8.2, fill=badge_col, tracking=0.12)}
+          {text_path(FONT_ANTON, partner, 12, 101, 14.5, fill=COLOR_WHITE, tracking=0.02)}
+          {text_path(FONT_INTER, org, 12, 121, 7.6, fill=COLOR_GREY_MUTED, tracking=0.02)}
+          {text_path(FONT_INTER, domain, 12, 139, 7.8, fill=COLOR_RED_ACCENT, tracking=0.02)}
+          <line x1="12" y1="156" x2="{box_w - 12}" y2="156" stroke="{COLOR_BORDER}" stroke-width="1"/>
+          {text_path(FONT_INTER, project, 12, 182, 7.8, fill=COLOR_WHITE, tracking=0.02)}
         </g>
         """
 
+    legend = f"""
+    <circle cx="48" cy="24" r="4" fill="{COLOR_RED_HOT}"/>
+    {text_path(FONT_INTER, "INT = STRUCTURED INTERNSHIP", 58, 27.5, 8.2, fill=COLOR_GREY_MUTED, tracking=0.09)}
+    <circle cx="255" cy="24" r="4" fill="{COLOR_GREY_MUTED}"/>
+    {text_path(FONT_INTER, "TRG = SHORT TRAINING / EDUNET-AICTE PROGRAMME", 265, 27.5, 8.2, fill=COLOR_GREY_MUTED, tracking=0.09)}
+    """
+
     inner = f"""
-    <line x1="50" y1="70" x2="950" y2="70" stroke="{COLOR_BORDER_HOT}" stroke-width="1.5"/>
+    {legend}
+    <line x1="50" y1="62" x2="950" y2="62" stroke="{COLOR_BORDER_HOT}" stroke-width="1.5"/>
     {cards}
     """
     svg = svg_wrapper(w, h, inner)
     (ASSETS_DIR / "timeline" / "internships_timeline.svg").write_text(svg)
-    print("Generated internships_timeline.svg")
+    print("Generated internships_timeline.svg distinguishing internships vs training programmes")
 
 
 # ==========================================
