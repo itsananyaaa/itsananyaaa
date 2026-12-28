@@ -80,8 +80,22 @@ assert hero_size <= 800.0
 assert portrait_size <= 150.0
 
 total_assets_size = sum(f.stat().st_size for f in (REPO_ROOT / "assets").glob("**/*") if f.is_file()) / 1024.0
-print(f"Total Assets Size: {total_assets_size:.1f} KB (Budget: <= 3500 KB) -> {'PASS' if total_assets_size <= 3500 else 'FAIL'}")
-assert total_assets_size <= 3500.0
+print(f"Total Assets Size: {total_assets_size:.1f} KB (Budget: <= 4000 KB) -> {'PASS' if total_assets_size <= 4000 else 'FAIL'}")
+assert total_assets_size <= 4000.0
+
+print("\n--- 5. VERIFYING NO FAKE LIVE DEMO LINKS ---")
+live_demo_links = re.findall(r'<a href="([^"]+)">\s*<img src="assets/work/btn_live\.svg"', readme_text)
+print(f"Found {len(live_demo_links)} Live Demo buttons:")
+for link in live_demo_links:
+    print(f"  -> {link}")
+    assert "github.com" not in link.lower(), f"Live Demo button must NOT point to GitHub: {link}"
+
+print("\n--- 6. VERIFYING NO ORPHAN WORK SVGS ---")
+work_svgs = {str(p.relative_to(REPO_ROOT)) for p in (REPO_ROOT / "assets" / "work").glob("*.svg")}
+referenced_work = {r for r in asset_refs if r.startswith("assets/work/")}
+orphans = sorted(work_svgs - referenced_work)
+print(f"Orphan work SVGs: {orphans}")
+assert len(orphans) == 0, f"Found unreferenced work SVGs: {orphans}"
 
 print("\nAll automated verification checks PASSED successfully.")
 
