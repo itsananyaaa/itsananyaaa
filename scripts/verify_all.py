@@ -84,8 +84,8 @@ print(f"Total Assets Size: {total_assets_size:.1f} KB (Budget: <= 4000 KB) -> {'
 assert total_assets_size <= 4000.0
 
 print("\n--- 5. VERIFYING NO FAKE LIVE DEMO LINKS ---")
-live_demo_links = re.findall(r'<a href="([^"]+)">\s*<img src="assets/work/btn_live\.svg"', readme_text)
-print(f"Found {len(live_demo_links)} Live Demo buttons:")
+live_demo_links = re.findall(r'<a href="([^"]+)">\s*<img src="assets/work/btn_(?:live|vercel)\.svg"', readme_text)
+print(f"Found {len(live_demo_links)} Live Demo / Vercel buttons:")
 for link in live_demo_links:
     print(f"  -> {link}")
     assert "github.com" not in link.lower(), f"Live Demo button must NOT point to GitHub: {link}"

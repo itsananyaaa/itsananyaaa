@@ -581,10 +581,62 @@ def generate_all_project_cards():
     (ASSETS_DIR / "work" / "additional_works.svg").write_text(svg_wrapper(add_w, add_h, add_xml))
     print("Generated additional_works.svg")
 
-    # Dedicated consistent Pill Buttons for Repo & Live Demo (identical dimensions!)
+    # Featured 2-column Live Vercel Web Experiences (Pastalicious & Smrithi & Ved Invitation)
+    featured_web = [
+        (
+            "card_pastalicious.svg",
+            "07",
+            "PASTALICIOUS",
+            "UI/UX // FULL-STACK",
+            "Editorial Italian pasta atelier & reservation platform with GSAP scroll choreography, Framer Motion, Zustand & serverless APIs.",
+            "LIVE ON VERCEL // SOLO PROJECT",
+            ["REACT 18", "TYPESCRIPT", "GSAP", "TAILWIND", "VERCEL"],
+        ),
+        (
+            "card_invitation.svg",
+            "08",
+            "SMRITHI & VED",
+            "3D WEB // NEXT.JS",
+            "Scroll-choreographed 3D Guruvayur Kerala wedding invitation & interactive cinema built with React Three Fiber.",
+            "LIVE ON VERCEL // SOLO PROJECT",
+            ["NEXT.JS 15", "REACT 19", "THREE.JS", "TYPESCRIPT", "TAILWIND"],
+        ),
+    ]
+    fw, fh = 470, 190
+    for filename, idx, title, category, blurb, badge, chips in featured_web:
+        chip_xml = ""
+        cx = 20
+        for c in chips:
+            cw = measure_text(FONT_INTER, c, 8, tracking=0.07) + 14
+            if cx + cw > fw - 20:
+                break
+            chip_xml += f"""
+            <rect x="{cx}" y="148" width="{cw:.1f}" height="22" rx="4" fill="{COLOR_GREY_CHIP}" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+            {text_path(FONT_INTER, c, cx + cw/2, 162, 8, fill=COLOR_WHITE, anchor="middle", tracking=0.07)}
+            """
+            cx += cw + 6
+
+        inner = f"""
+        <rect class="card-hover" x="4" y="4" width="{fw-8}" height="{fh-8}" rx="6" fill="{COLOR_CARD}" stroke="{COLOR_BORDER}" stroke-width="1"/>
+        <line x1="4" y1="34" x2="{fw-4}" y2="34" stroke="{COLOR_BORDER}" stroke-width="1"/>
+        {text_path(FONT_INTER, f"PROJECT // {idx}", 20, 23, 8.5, fill=COLOR_RED_HOT, tracking=0.14)}
+        {text_path(FONT_INTER, category, fw-20, 23, 8, fill=COLOR_GREY_MUTED, anchor="end", tracking=0.09)}
+
+        {text_path(FONT_ANTON, title, 20, 68, 25, fill=COLOR_WHITE, tracking=0.03)}
+        {render_wrapped_text(FONT_INTER, blurb, 20, 92, 9.2, max_width=fw-40, line_height=13.5, fill=COLOR_GREY_MUTED, tracking=0.02, max_lines=2)}
+
+        <line x1="20" y1="120" x2="{fw-20}" y2="120" stroke="{COLOR_BORDER}" stroke-width="0.8"/>
+        {text_path(FONT_INTER, badge, 20, 138, 8.2, fill=COLOR_RED_HOT, tracking=0.08)}
+        {chip_xml}
+        """
+        (ASSETS_DIR / "work" / filename).write_text(svg_wrapper(fw, fh, inner))
+        print(f"Generated {filename}")
+
+    # Dedicated consistent Pill Buttons for Repo, Live Demo & Vercel
     buttons_work = [
         ("btn_repo.svg", "GITHUB REPO", 108, COLOR_BORDER, COLOR_WHITE),
         ("btn_live.svg", "LIVE DEMO", 108, COLOR_BORDER_HOT, COLOR_RED_HOT),
+        ("btn_vercel.svg", "VERCEL LIVE", 108, COLOR_BORDER_HOT, COLOR_RED_HOT),
     ]
     for fname, lbl, bw, bc, tc in buttons_work:
         bh = 26

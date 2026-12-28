@@ -255,6 +255,38 @@
   </tr>
 </table>
 
+<table border="0" cellpadding="0" cellspacing="8" width="100%">
+  <!-- FEATURED LIVE VERCEL WEB EXPERIENCES (2-COLUMN) -->
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/itsananyaaa/pastalicious">
+        <img src="assets/work/card_pastalicious.svg" width="100%" alt="07 Pastalicious — Editorial Italian pasta atelier and reservation platform with GSAP, Framer Motion, Zustand, and Vercel serverless APIs">
+      </a>
+      <p align="center">
+        <a href="https://github.com/itsananyaaa/pastalicious">
+          <img src="assets/work/btn_repo.svg" height="24" alt="Pastalicious GitHub Repo"/>
+        </a> &nbsp;
+        <a href="https://pastalicious-alpha.vercel.app">
+          <img src="assets/work/btn_vercel.svg" height="24" alt="Pastalicious Vercel Live"/>
+        </a>
+      </p>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://github.com/itsananyaaa/invitation">
+        <img src="assets/work/card_invitation.svg" width="100%" alt="08 Smrithi &amp; Ved — Scroll-choreographed 3D Guruvayur Kerala wedding invitation built with Next.js 15, React 19, and Three.js">
+      </a>
+      <p align="center">
+        <a href="https://github.com/itsananyaaa/invitation">
+          <img src="assets/work/btn_repo.svg" height="24" alt="Smrithi &amp; Ved GitHub Repo"/>
+        </a> &nbsp;
+        <a href="https://smrithi-ved-invitation.vercel.app">
+          <img src="assets/work/btn_vercel.svg" height="24" alt="Smrithi &amp; Ved Vercel Live"/>
+        </a>
+      </p>
+    </td>
+  </tr>
+</table>
+
 <img src="assets/work/additional_works.svg" width="100%" alt="Additional Academic & Hardware Works: Cache Performance Analysis (Ripes), Pharmacy Management System (Ongoing DBMS), Wireless Power Transfer">
 
 <!-- ================================================================= -->
